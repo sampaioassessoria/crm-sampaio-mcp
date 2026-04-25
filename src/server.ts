@@ -14,9 +14,10 @@ import { registerContactsTools } from "./tools/contacts.js";
 import { registerDealsTools } from "./tools/deals.js";
 import { registerLeadsTools } from "./tools/leads.js";
 import { registerMeTools } from "./tools/me.js";
+import { registerPipelinesTools } from "./tools/pipelines.js";
 import { registerTasksTools } from "./tools/tasks.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 async function main() {
   const apiKey = process.env.CRM_API_KEY;
@@ -46,6 +47,7 @@ async function main() {
   registerDealsTools(server, client);
   registerCompaniesTools(server, client);
   registerContactsTools(server, client);
+  registerPipelinesTools(server, client);
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
